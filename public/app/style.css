@@ -1,0 +1,174 @@
+:root {
+  color-scheme: light dark;
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --section: var(--tg-theme-section-bg-color, #f4f4f5);
+  --text: var(--tg-theme-text-color, #111111);
+  --hint: var(--tg-theme-hint-color, #6b7280);
+  --accent: var(--tg-theme-button-color, #2481cc);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --danger: var(--tg-theme-destructive-text-color, #d93025);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+}
+
+h1 {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hint);
+  margin: 0 0 8px;
+}
+
+section {
+  background: var(--section);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.row + .row {
+  border-top: 1px solid color-mix(in srgb, var(--hint) 20%, transparent);
+}
+
+.stack {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+input[type="number"],
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--hint) 40%, transparent);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+input[type="number"] {
+  width: 90px;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.threshold {
+  display: grid;
+  grid-template-columns: 24px 70px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.threshold input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.threshold output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  color: var(--hint);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.warn {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.error {
+  color: var(--danger);
+  white-space: pre-line;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.stats dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.audit {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.audit li + li {
+  margin-top: 4px;
+}
+
+.picker button,
+.save {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 8px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+/* Inside Telegram the native MainButton saves; the in-page button is a fallback. */
+.tg .save {
+  display: none;
+}

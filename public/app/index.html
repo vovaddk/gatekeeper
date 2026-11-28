@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gatekeeper settings</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main id="root">
+      <p class="hint" id="status">Loading…</p>
+    </main>
+
+    <template id="settings-template">
+      <header class="head">
+        <h1 data-text="chat.title"></h1>
+        <p class="warn" data-show="!chat.botCanModerate">
+          The bot is missing the <b>Delete messages</b> or <b>Ban users</b> admin right: it can only
+          report, not act.
+        </p>
+      </header>
+
+      <section>
+        <h2>Join verification</h2>
+        <label class="row"
+          ><span>Captcha for newcomers</span><input type="checkbox" data-path="captcha.enabled"
+        /></label>
+        <label class="row"
+          ><span>Type</span>
+          <select data-path="captcha.mode">
+            <option value="emoji">Pick the emoji</option>
+            <option value="math">Simple sum</option>
+            <option value="button">One button</option>
+          </select>
+        </label>
+        <label class="row"
+          ><span>Time limit, seconds</span
+          ><input type="number" min="30" max="900" data-path="captcha.timeoutSeconds"
+        /></label>
+        <label class="row"
+          ><span>Attempts</span
+          ><input type="number" min="1" max="5" data-path="captcha.maxAttempts"
+        /></label>
+      </section>
+
+      <section>
+        <h2>Spam classifier</h2>
+        <label class="row"
+          ><span>Enabled</span><input type="checkbox" data-path="classifier.enabled"
+        /></label>
+        <label class="row"
+          ><span>Use the shared model of all groups</span
+          ><input type="checkbox" data-path="classifier.useGlobalModel"
+        /></label>
+        <label class="row"
+          ><span>Learn normal talk from established members</span
+          ><input type="checkbox" data-path="classifier.learnFromTrusted"
+        /></label>
+        <p class="hint" id="model-summary"></p>
+      </section>
+
+      <section>
+        <h2>Actions by confidence</h2>
+        <p class="hint">
+          Rules and the classifier give one confidence score. Each action fires at or above its
+          threshold.
+        </p>
+        <div class="threshold" data-threshold="report"></div>
+        <div class="threshold" data-threshold="delete"></div>
+        <div class="threshold" data-threshold="mute"></div>
+        <div class="threshold" data-threshold="ban"></div>
+        <label class="row"
+          ><span>Mute for, minutes</span
+          ><input type="number" min="1" max="10080" data-path="muteMinutes"
+        /></label>
+      </section>
+
+      <section>
+        <h2>Rules</h2>
+        <label class="row"
+          ><span>Newcomers counted for, hours</span
+          ><input type="number" min="1" max="720" data-path="newcomerHours"
+        /></label>
+        <label class="row"
+          ><span>Links from newcomers</span><input type="checkbox" data-path="rules.newcomerLinks"
+        /></label>
+        <label class="row"
+          ><span>Telegram invite links</span><input type="checkbox" data-path="rules.inviteLinks"
+        /></label>
+        <label class="row"
+          ><span>Mass mentions</span><input type="checkbox" data-path="rules.massMentions"
+        /></label>
+        <label class="row"
+          ><span>…at this many mentions</span
+          ><input type="number" min="2" max="50" data-path="rules.maxMentions"
+        /></label>
+        <label class="row"
+          ><span>Flood</span><input type="checkbox" data-path="rules.flood"
+        /></label>
+        <label class="row"
+          ><span>…more than N messages</span
+          ><input type="number" min="2" max="50" data-path="rules.floodMessages"
+        /></label>
+        <label class="row"
+          ><span>…within seconds</span
+          ><input type="number" min="2" max="300" data-path="rules.floodSeconds"
+        /></label>
+        <label class="row"
+          ><span>Channel forwards from newcomers</span
+          ><input type="checkbox" data-path="rules.channelForwards"
+        /></label>
+        <label class="row"
+          ><span>Words mixing Latin and Cyrillic</span
+          ><input type="checkbox" data-path="rules.mixedScripts"
+        /></label>
+        <label class="row"
+          ><span>Same text in several groups</span
+          ><input type="checkbox" data-path="rules.crossChatDuplicates"
+        /></label>
+        <label class="row"
+          ><span>ALL CAPS / emoji walls</span><input type="checkbox" data-path="rules.shouting"
+        /></label>
+        <label class="stack"
+          ><span>Blocked words or domains, one per line</span
+          ><textarea rows="3" data-path="rules.blocklist" data-list="true"></textarea>
+        </label>
+        <label class="stack"
+          ><span>Allowed link domains for newcomers, one per line</span
+          ><textarea
+            rows="3"
+            data-path="rules.allowedDomains"
+            data-list="true"
+            placeholder="github.com"
+          ></textarea>
+        </label>
+      </section>
+
+      <section>
+        <h2>Reports and language</h2>
+        <label class="row"
+          ><span>Send reports to</span
+          ><select id="log-chat" data-path="logChatId" data-number="true"></select
+        ></label>
+        <label class="row"
+          ><span>Weekly stats (Monday morning)</span><input type="checkbox" data-path="weeklyStats"
+        /></label>
+        <label class="row"
+          ><span>Delete "joined"/"left" messages</span
+          ><input type="checkbox" data-path="deleteServiceMessages"
+        /></label>
+        <label class="row"
+          ><span>Bot language in the group</span>
+          <select data-path="language">
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h2>Last 7 days</h2>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <section>
+        <h2>Audit log</h2>
+        <ol class="audit" id="audit"></ol>
+      </section>
+
+      <p class="error" id="error" hidden></p>
+      <button class="save" id="save" type="button">Save</button>
+    </template>
+  </body>
+</html>

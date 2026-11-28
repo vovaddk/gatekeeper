@@ -1,0 +1,47 @@
+{
+  "name": "gatekeeper",
+  "version": "0.1.0",
+  "description": "Telegram anti-spam and join-verification bot for groups: captcha, a hand-written naive Bayes classifier trained by admin verdicts, a rules engine and a Mini App for settings.",
+  "license": "MIT",
+  "author": "Vova Dudnyk",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --disable-warning=ExperimentalWarning src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning dist/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "eval": "node --disable-warning=ExperimentalWarning scripts/evaluate.ts",
+    "demo:classify": "node --disable-warning=ExperimentalWarning scripts/demo-classify.ts",
+    "demo:flow": "node --disable-warning=ExperimentalWarning scripts/demo-flow.ts",
+    "preview:app": "node --disable-warning=ExperimentalWarning scripts/preview-app.ts"
+  },
+  "dependencies": {
+    "@grammyjs/auto-retry": "^2.0.2",
+    "@grammyjs/runner": "^2.0.3",
+    "@grammyjs/transformer-throttler": "^1.2.1",
+    "@hono/node-server": "^2.1.11",
+    "grammy": "^1.48.0",
+    "hono": "^4.13.23",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

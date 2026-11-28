@@ -1,0 +1,14 @@
+services:
+  gatekeeper:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/gatekeeper.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - gatekeeper-data:/data
+
+volumes:
+  gatekeeper-data:
